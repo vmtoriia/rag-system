@@ -96,6 +96,7 @@ class AnswerServiceTest {
         assertTrue(answer.refused());
         assertEquals(RefusalReason.NO_VALID_CITATION, answer.refusalReason());
         assertEquals(List.of("8008100200201"), answer.invalidCitations());
+        assertEquals("Try the oat drink [8008100200201].", answer.modelOutput());
     }
 
     @Test

@@ -46,14 +46,14 @@ public class AnswerService {
         // Check 1: no product passed the filters, so there is nothing to answer from
         if (hits.isEmpty()) {
             return refusal(RefusalReason.NO_MATCHING_PRODUCTS,
-                    "No product in the database meets the given conditions.", hits, retrievalMs, 0);
+                    "No product in the database meets the given conditions.", null, hits, retrievalMs, 0);
         }
 
         // Check 2 (grounding guard): the products are sorted from the most similar, so if even the first one
         // is below the threshold, none of them is about the question
         if (hits.get(0).similarity() < minSimilarity) {
             return refusal(RefusalReason.LOW_SIMILARITY,
-                    "The database contains no products related to this question.", hits, retrievalMs, 0);
+                    "The database contains no products related to this question.", null, hits, retrievalMs, 0);
         }
 
         Map<String, String> docTexts = retriever.docTexts(hits.stream().map(ProductHit::ean).toList());
@@ -70,7 +70,7 @@ public class AnswerService {
         // Check 3: the model itself says that the products do not answer the question
         if (text == null || text.contains(PromptBuilder.NO_ANSWER)) {
             return refusal(RefusalReason.MODEL_NO_ANSWER,
-                    "The found products do not answer this question.", hits, retrievalMs, generationMs);
+                    "The found products do not answer this question.", text, hits, retrievalMs, generationMs);
         }
 
         // Check 4: every answer must cite at least one of the found products; made-up EANs are reported
@@ -78,16 +78,17 @@ public class AnswerService {
         if (citations.valid().isEmpty()) {
             return new Answer("The answer could not be linked to any of the found products, so it is not shown.",
                     true, RefusalReason.NO_VALID_CITATION, citations.valid(), citations.invalid(),
-                    hits, modelName, retrievalMs, generationMs);
+                    text, hits, modelName, retrievalMs, generationMs);
         }
 
         return new Answer(text.trim(), false, null, citations.valid(), citations.invalid(),
-                hits, modelName, retrievalMs, generationMs);
+                text, hits, modelName, retrievalMs, generationMs);
     }
 
-    private Answer refusal(RefusalReason reason, String text, List<ProductHit> hits,
+    private Answer refusal(RefusalReason reason, String text, String modelOutput, List<ProductHit> hits,
                            long retrievalMs, long generationMs) {
-        return new Answer(text, true, reason, List.of(), List.of(), hits, modelName, retrievalMs, generationMs);
+        return new Answer(text, true, reason, List.of(), List.of(), modelOutput, hits, modelName,
+                retrievalMs, generationMs);
     }
 
     /**
@@ -95,10 +96,11 @@ public class AnswerService {
      * refusalReason: null when the system answered.
      * citedEans: EANs the answer cites that are among the sources.
      * invalidCitations: EANs the answer cites that are not among the sources (the model made them up or mistyped them).
+     * modelOutput: the text exactly as the model wrote it, also when it was refused; null when the model was not called.
      * sources: all products the answer was generated from (also when the model forgets to mention some).
      */
     public record Answer(String text, boolean refused, RefusalReason refusalReason,
-                         List<String> citedEans, List<String> invalidCitations,
+                         List<String> citedEans, List<String> invalidCitations, String modelOutput,
                          List<ProductHit> sources, String model, long retrievalMs, long generationMs) {
     }
 }
