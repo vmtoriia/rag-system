@@ -34,7 +34,9 @@ public class AskController {
         }
         SearchMode mode = request.modeOrDefault();
         Answer answer = answerService.answer(request.question(), request.kOrDefault(), mode, filters);
-        return new AskResponse(request.question(), mode, filters, answer.text(), answer.refused(),
+        return new AskResponse(request.question(), mode, filters,
+                answer.text(), answer.refused(), answer.refusalReason(),
+                answer.citedEans(), answer.invalidCitations(),
                 answer.model(), answer.retrievalMs(), answer.generationMs(), answer.sources());
     }
 }
