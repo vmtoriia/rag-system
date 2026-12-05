@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Body of POST /api/search, for example:
+ * Body of POST /api/search and POST /api/ask, for example:
  * {"question": "ovesný nápoj", "k": 5, "mode": "HYBRID", "excludeAllergens": ["milk"], "tracesPolicy": "ALLOW",
  *  "maxPer100g": {"sugars": 5}, "minPer100g": {"proteins": 1}}
  *

@@ -13,6 +13,7 @@ import java.util.Set;
 
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.stereotype.Service;
 
 /**
@@ -96,6 +97,15 @@ public class Retriever {
         params.add(k);
 
         return jdbc.query(sql, (row, rowNumber) -> toHit(row, filters), params.toArray());
+    }
+
+    /** doc_text of the given products, by EAN: the text the language model gets about each product. */
+    public Map<String, String> docTexts(List<String> eans) {
+        Map<String, String> texts = new LinkedHashMap<>();
+        jdbc.query("SELECT ean, doc_text FROM products WHERE ean = ANY(?::text[])",
+                (RowCallbackHandler) row -> texts.put(row.getString("ean"), row.getString("doc_text")),
+                toPgTextArray(eans));
+        return texts;
     }
 
     private static ProductHit toHit(ResultSet row, SearchFilters filters) throws SQLException {
