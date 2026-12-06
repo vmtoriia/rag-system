@@ -1,13 +1,19 @@
-# Local PostgreSQL database with the pgvector extension.
-# It stores the products together with their embeddings (vectors).
+# The whole system: database, backend and (optionally) the data indexer and Ollama.
+# Full guide: docs/RUN.md
 #
-# Start:   docker compose up -d
-# Check:   docker ps
-# Stop:    docker compose stop
+# Start:     docker compose up -d --build      (database + backend on http://localhost:8081)
+# Check:     docker compose ps
+# Logs:      docker compose logs -f backend
+# Stop:      docker compose stop
 # Delete the database and all its data:   docker compose down -v
 #
-# The user name and password are for a local test database only. The database is reachable from
-# this computer only (127.0.0.1), so they are not a secret. The same values are used in scripts/common.py.
+# Ollama (the language and embedding models) runs on this computer by default, outside Docker,
+# because it uses the GPU directly and already has the models downloaded. The backend reaches it at
+# host.docker.internal:11434. To run Ollama in Docker instead, see "Ollama in Docker" in docs/RUN.md.
+#
+# The user name and password are for a local test database only. The database and the backend are reachable
+# from this computer only (127.0.0.1), so they are not a secret.
+
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -20,6 +26,66 @@ services:
       - "127.0.0.1:15432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: rag-memory-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # These override the values in backend/src/main/resources/application.properties
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/rag
+      SPRING_AI_OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    ports:
+      - "127.0.0.1:8081:8081"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # One-off job: loads data/corpus.parquet into the database with bge-m3 vectors (scripts/04_index_products.py).
+  # Runs only when asked for:   docker compose --profile index run --rm indexer
+  indexer:
+    profiles: ["index"]
+    image: python:3.12-slim
+    working_dir: /project
+    volumes:
+      - ./:/project
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      RAG_DB_HOST: db
+      RAG_DB_PORT: "5432"
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: sh -c "pip install --quiet --root-user-action=ignore -r requirements.txt && python scripts/04_index_products.py"
+
+  # Optional: Ollama inside Docker, for a computer without Ollama installed.
+  #   docker compose --profile ollama up -d
+  # and start the backend with OLLAMA_BASE_URL=http://ollama:11434 (see docs/RUN.md).
+  ollama:
+    profiles: ["ollama"]
+    image: ollama/ollama
+    container_name: rag-memory-ollama
+    volumes:
+      - ollama:/root/.ollama
+
+  # Downloads the two models into the Ollama container once (about 3 GB).
+  ollama-models:
+    profiles: ["ollama"]
+    image: ollama/ollama
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "sleep 5 && ollama pull bge-m3 && ollama pull qwen2.5:3b"]
 
 volumes:
   pgdata:
+  ollama:

@@ -10,7 +10,7 @@ increasing levels of detail:
 
 A runtime diagram (one request, step by step) completes the static views.
 
-**Status in the diagrams:** solid border = implemented or running, dashed border = planned.
+**Status:** all parts in the diagrams are implemented. Orange marks the components that carry the safety requirements.
 
 ## Requirements that shape the design
 Taken from the project assignment:
@@ -63,7 +63,7 @@ flowchart TB
         db[("<b>Database</b><br/><i>PostgreSQL + pgvector, Docker</i><br/>Products, vectors, answer log")]
         backend["<b>Backend</b><br/><i>Java, Spring Boot, Spring AI</i><br/>REST API, search, filters, answers"]
         ollama["<b>Model server</b><br/><i>Ollama</i><br/>Chat model + embedding model"]
-        evalr["<b>Evaluation</b><br/><i>Script</i><br/>15+ test queries, precision@k, latency"]
+        evalr["<b>Evaluation</b><br/><i>Python scripts 05-06</i><br/>24 test queries, precision@5, safety, latency"]
     end
 
     pipeline -- "writes" --> files
@@ -77,10 +77,8 @@ flowchart TB
 
     classDef person fill:#2f6b5a,stroke:#1d4a3d,color:#ffffff
     classDef done fill:#3b6ea5,stroke:#24486e,color:#ffffff
-    classDef planned fill:#dbe6f2,stroke:#3b6ea5,color:#1f1f1c,stroke-dasharray:6 4
     class client person
-    class pipeline,files,indexer,db,ollama done
-    class backend,evalr planned
+    class pipeline,files,indexer,db,ollama,backend,evalr done
 ```
 
 | Container | Technology | Responsibility | Status |
@@ -88,10 +86,10 @@ flowchart TB
 | Data pipeline | Python, DuckDB | Select Czech products, filter, clean, build `doc_text` (`docs/DATA.md`) | Implemented |
 | Corpus files | Parquet | Final corpus of 5,888 products | Implemented |
 | Indexer | Python | Load products into the database; get their embeddings from Ollama | Implemented |
-| Database | PostgreSQL 17 + pgvector, Docker | Product table with vectors; log of answers and their sources | Running; 5,888 products with vectors (answer log planned) |
-| Backend | Java 21, Spring Boot, Spring AI | REST API; vector and hybrid search; filters; grounded answers; logging | Planned |
-| Model server | Ollama | Chat model (`qwen2.5:3b`) and embedding model (`bge-m3`) | Both models installed; embeddings in use |
-| Evaluation | Script calling the REST API | Run the test queries, compute precision@k and latency, compare search modes | Planned |
+| Database | PostgreSQL 17 + pgvector, Docker | Product table with vectors; log of answers and their sources (`ask_log`) | Implemented; 5,888 products with vectors |
+| Backend | Java 21, Spring Boot, Spring AI, Docker | REST API; vector and hybrid search; filters; grounded answers; refusals; logging | Implemented; 30 unit tests |
+| Model server | Ollama | Chat model (`qwen2.5:3b`) and embedding model (`bge-m3`) | In use |
+| Evaluation | Python scripts calling the REST API | Run the test queries, compute precision@5, MRR, safety violations, refusals and latency, compare search modes | Implemented; results in `eval/metrics.md` |
 
 The indexer and the backend use **the same embedding model in the same Ollama server**, so product vectors
 and question vectors are comparable.
@@ -125,10 +123,10 @@ flowchart TB
     guard -. "refusal" .-> response
     controller -. "every request" .-> log
 
-    classDef planned fill:#dbe6f2,stroke:#3b6ea5,color:#1f1f1c,stroke-dasharray:6 4
-    classDef safety fill:#f6e3c6,stroke:#a3440f,color:#1f1f1c,stroke-dasharray:6 4
+    classDef done fill:#3b6ea5,stroke:#24486e,color:#ffffff
+    classDef safety fill:#f6e3c6,stroke:#a3440f,color:#1f1f1c
     classDef io fill:#ffffff,stroke:#8a8a85,color:#1f1f1c
-    class controller,retriever,prompt,generator,citations,log planned
+    class controller,retriever,prompt,generator,citations,log done
     class filters,guard safety
     class request,response io
 ```
@@ -141,7 +139,7 @@ unsupported answers.
 | REST controller | Accepts the question and the structured limits (allergens to avoid, how to treat traces and unknown data, nutrition maxima) |
 | Constraint filter | Turns the limits into exact SQL conditions using the allergen status model in `docs/DATA.md` |
 | Retriever | Embeds the question; **vector-only** mode ranks all products by similarity, **hybrid** mode applies the filter conditions first and then ranks |
-| Grounding guard | Refuses when no product passes the filters or when the best match is too weak |
+| Grounding guard | Refuses when no product passes the filters or when the best match is below the similarity threshold (0.45); after generation, refuses answers that do not cite any retrieved product |
 | Prompt builder | Gives the model only the retrieved products (with EAN, link and allergen statuses) and the rule to answer from them only |
 | Answer generator | Calls the chat model through Spring AI |
 | Citation builder | Attaches EAN, name and source link of every product used to the response |
@@ -174,11 +172,12 @@ sequenceDiagram
     B->>D: log query, sources, model, parameters, time
 ```
 
-## Evaluation plan
-- At least 15 test queries with known relevant products, covering dietary restrictions, missing data and
-  correctness of source links.
-- Metrics: precision@k of the retrieved products, latency of search and of the full answer.
-- Comparison: vector-only vs hybrid search on the same queries.
+## Evaluation
+- 24 test queries in 8 categories (`eval/queries.json`): Czech and English search, declared allergens, traces,
+  missing data, nutrition limits, unanswerable questions, questions about a specific product.
+- Metrics: precision@5 and MRR@5 from manual relevance labels, safety violations computed from the returned
+  allergen statuses and nutrition values, refusal decisions, citation correctness, latency.
+- Comparison: vector-only vs hybrid search on the same queries. Results: `eval/metrics.md`.
 
 ## Key decisions
 

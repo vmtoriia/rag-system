@@ -2,6 +2,8 @@
 
 Run (the database and Ollama must be running, and the model downloaded: ollama pull bge-m3):
     python scripts/04_index_products.py
+or inside Docker, next to the database (see docs/RUN.md):
+    docker compose --profile index run --rm indexer
 
 What it does:
   1. Reads data/corpus.parquet (made by step 3).
@@ -17,6 +19,7 @@ takes milliseconds and gives exact results.
 """
 import json
 import math
+import os
 import time
 import urllib.error
 import urllib.request
@@ -29,10 +32,11 @@ from pgvector.psycopg import register_vector
 CORPUS = Path("data/corpus.parquet")
 REPORT = Path("reports/index_summary.txt")
 
-# Must match docker-compose.yml
-DB = dict(host="localhost", port=15432, dbname="rag", user="rag", password="rag")
+# Must match docker-compose.yml. Inside Docker, the compose file sets RAG_DB_HOST, RAG_DB_PORT and OLLAMA_BASE_URL.
+DB = dict(host=os.environ.get("RAG_DB_HOST", "localhost"), port=int(os.environ.get("RAG_DB_PORT", "15432")),
+          dbname="rag", user="rag", password="rag")
 
-OLLAMA_URL = "http://localhost:11434/api/embed"
+OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434") + "/api/embed"
 MODEL = "bge-m3"
 DIMENSIONS = 1024
 BATCH_SIZE = 32
