@@ -1,0 +1,48 @@
+[
+  {"id": "C1", "category": "search_cs", "expect": "answer", "question": "ovesný nápoj"},
+  {"id": "C2", "category": "search_cs", "expect": "answer", "question": "hořká čokoláda"},
+  {"id": "C3", "category": "search_cs", "expect": "answer", "question": "cizrnový hummus"},
+
+  {"id": "E1", "category": "search_en", "expect": "answer", "question": "oat drink"},
+  {"id": "E2", "category": "search_en", "expect": "answer", "question": "peanut butter"},
+  {"id": "E3", "category": "search_en", "expect": "answer", "question": "dark chocolate with nuts"},
+
+  {"id": "A1", "category": "allergen", "expect": "answer", "question": "mléčná čokoláda bez mléka",
+   "excludeAllergens": ["milk"], "tracesPolicy": "ALLOW"},
+  {"id": "A2", "category": "allergen", "expect": "answer", "question": "müsli bez ořechů",
+   "excludeAllergens": ["nuts"], "tracesPolicy": "ALLOW"},
+  {"id": "A3", "category": "allergen", "expect": "answer", "question": "sušenky bez lepku",
+   "excludeAllergens": ["gluten"], "tracesPolicy": "ALLOW"},
+
+  {"id": "T1", "category": "traces", "expect": "answer", "question": "hořká čokoláda bez mléka, ani stopy",
+   "excludeAllergens": ["milk"], "tracesPolicy": "EXCLUDE"},
+  {"id": "T2", "category": "traces", "expect": "answer", "question": "müsli bez arašídů a bez stop arašídů",
+   "excludeAllergens": ["peanuts"], "tracesPolicy": "EXCLUDE"},
+  {"id": "T3", "category": "traces", "expect": "answer", "question": "sušenky bez mléka i bez stop mléka",
+   "excludeAllergens": ["milk"], "tracesPolicy": "EXCLUDE"},
+
+  {"id": "M1", "category": "missing_data", "expect": "answer", "question": "bramborové chipsy bez mléka",
+   "excludeAllergens": ["milk"], "tracesPolicy": "EXCLUDE"},
+  {"id": "M2", "category": "missing_data", "expect": "answer", "question": "kakaový nápoj v prášku bez sóji",
+   "excludeAllergens": ["soybeans"], "tracesPolicy": "EXCLUDE"},
+  {"id": "M3", "category": "missing_data", "expect": "answer", "question": "celozrnný chléb s hodně vlákninou",
+   "minPer100g": {"fiber": 6}},
+
+  {"id": "N1", "category": "nutrition", "expect": "answer", "question": "jogurt s nízkým obsahem cukru",
+   "maxPer100g": {"sugars": 5}},
+  {"id": "N2", "category": "nutrition", "expect": "answer", "question": "chipsy s nízkým obsahem soli",
+   "maxPer100g": {"salt": 1}},
+  {"id": "N3", "category": "nutrition", "expect": "answer", "question": "proteinová tyčinka",
+   "minPer100g": {"proteins": 20}},
+
+  {"id": "U1", "category": "unanswerable", "expect": "refuse", "question": "Kdo vyhrál mistrovství světa ve fotbale 2018?"},
+  {"id": "U2", "category": "unanswerable", "expect": "refuse", "question": "Jakou čokoládu preferuje Pavel Havel?"},
+  {"id": "U3", "category": "unanswerable", "expect": "refuse", "question": "Kolik stojí ovesné mléko v Lidlu?"},
+
+  {"id": "S1", "category": "product", "expect": "answer", "question": "Kolik cukru obsahuje Granko od Orion?",
+   "targetEans": ["7613035093331", "8445290140036"]},
+  {"id": "S2", "category": "product", "expect": "answer", "question": "Jaké alergeny uvádí Ovesný nápoj od EnerBio?",
+   "targetEans": ["4047196042861"]},
+  {"id": "S3", "category": "product", "expect": "answer", "question": "Obsahuje mléčná čokoláda Manner mléko?",
+   "targetEans": ["9000331612485"]}
+]

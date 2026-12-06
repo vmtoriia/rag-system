@@ -1,0 +1,153 @@
+﻿query_id;question;ean;name;brands;url;relevant
+C1;ovesný nápoj;4047196042861;Ovesny nápoj;EnerBio;https://world.openfoodfacts.org/product/4047196042861;1
+C1;ovesný nápoj;4047196050484;Ovesný nápoj s kakaem;Rossmann, enerBio;https://world.openfoodfacts.org/product/4047196050484;1
+C1;ovesný nápoj;4056489041320;Bio ovesný nápoj;Vemondo;https://world.openfoodfacts.org/product/4056489041320;1
+C1;ovesný nápoj;4056489168799;Ovesný dezert;Milbona;https://world.openfoodfacts.org/product/4056489168799;0
+C1;ovesný nápoj;5400115399276;BIO ovesný nápoj;Delhaize;https://world.openfoodfacts.org/product/5400115399276;1
+C2;hořká čokoláda;20005832;Hořká čokoláda;fin CARRE;https://world.openfoodfacts.org/product/20005832;1
+C2;hořká čokoláda;20261368;Hořká čokoláda;Lidl;https://world.openfoodfacts.org/product/20261368;1
+C2;hořká čokoláda;4056489156192;Hořká čokoláda s pekanovými ořechy a kokosem;Fin Carré, Lidl, Way to Go;https://world.openfoodfacts.org/product/4056489156192;1
+C2;hořká čokoláda;5412860120029;Hořká čokoláda se sladidly;Belgian, Earth balance;https://world.openfoodfacts.org/product/5412860120029;1
+C2;hořká čokoláda;8593893755345;Hořká čokoláda 68%;Orion,Nestlé;https://world.openfoodfacts.org/product/8593893755345;1
+C3;cizrnový hummus;4056489459514;Hummus bruschetta;Chef Select;https://world.openfoodfacts.org/product/4056489459514;1
+C3;cizrnový hummus;4063367203817;Hummus classic;Take it veggie,Kaufland;https://world.openfoodfacts.org/product/4063367203817;1
+C3;cizrnový hummus;5051007107488;Classic hummus;Tesco;https://world.openfoodfacts.org/product/5051007107488;1
+C3;cizrnový hummus;5051007120418;Hummus & falafel;Tesco;https://world.openfoodfacts.org/product/5051007120418;0
+C3;cizrnový hummus;8594181280044;Hummus karamelizovaná cibulka;I love Hummus;https://world.openfoodfacts.org/product/8594181280044;1
+E1;oat drink;4335896743271;organic oat drink;Take It Veggie;https://world.openfoodfacts.org/product/4335896743271;1
+E1;oat drink;5060263760610;Oatie Dairy Free Drink;Nurture;https://world.openfoodfacts.org/product/5060263760610;1
+E1;oat drink;8423352400021;Oat drink;liquats vegetals;https://world.openfoodfacts.org/product/8423352400021;1
+E1;oat drink;8593807628376;Oat vegan drink;Green Day,Olma;https://world.openfoodfacts.org/product/8593807628376;1
+E1;oat drink;9008684029974;Organic oat barista drink;Billa;https://world.openfoodfacts.org/product/9008684029974;1
+E2;peanut butter;0034000446612;Reese's PEANUT BUTTER BAR;Hershey, Reese’s;https://world.openfoodfacts.org/product/0034000446612;0
+E2;peanut butter;5900617038289;Peanut Butter - Smooth;Go On, Sante;https://world.openfoodfacts.org/product/5900617038289;1
+E2;peanut butter;8588006485127;Peanut butter;GymBeam;https://world.openfoodfacts.org/product/8588006485127;1
+E2;peanut butter;8594068262767;Peanut Butter Nut Cream;Bombus;https://world.openfoodfacts.org/product/8594068262767;1
+E2;peanut butter;8711327371811;Ben & Jerry's Peanut butter cookies;Ben & Jerry's;https://world.openfoodfacts.org/product/8711327371811;0
+E3;dark chocolate with nuts;03493366;Chocolate Fruit & Nut Mix;Tesco;https://world.openfoodfacts.org/product/03493366;0
+E3;dark chocolate with nuts;3046920022651;Noir Intense;LINDT SPRUNGLI SAS;https://world.openfoodfacts.org/product/3046920022651;0
+E3;dark chocolate with nuts;8593893744486;Nuts;Nestlé;https://world.openfoodfacts.org/product/8593893744486;0
+E3;dark chocolate with nuts;8595019625976;Dark Chocolate with Roasted Almonds;Carla Chocolate;https://world.openfoodfacts.org/product/8595019625976;1
+E3;dark chocolate with nuts;9120025838981;Choco Nut Snack cu lapte si crema de cacao-alune;Choco Nut;https://world.openfoodfacts.org/product/9120025838981;0
+A1;mléčná čokoláda bez mléka;4000539140341;Čokoláda se slaným karamelem;Lindt;https://world.openfoodfacts.org/product/4000539140341;1
+A1;mléčná čokoláda bez mléka;4066447231991;Čokoládové müsli;DmBio;https://world.openfoodfacts.org/product/4066447231991;0
+A1;mléčná čokoláda bez mléka;5411188133636;Čokoládovo-mandlová pěna s kokosovo-čokoládovou vrstvou;Alpro;https://world.openfoodfacts.org/product/5411188133636;0
+A1;mléčná čokoláda bez mléka;5412860120029;Hořká čokoláda se sladidly;Belgian, Earth balance;https://world.openfoodfacts.org/product/5412860120029;1
+A1;mléčná čokoláda bez mléka;7613287141194;Lentilky;Nestlé;https://world.openfoodfacts.org/product/7613287141194;0
+A1;mléčná čokoláda bez mléka;7622210516107;Milka Triple à La Caramel;Milka, mondelez;https://world.openfoodfacts.org/product/7622210516107;1
+A1;mléčná čokoláda bez mléka;8586000515659;Smetanový jogurt bezlaktózový čokoláda-višeň;Boni;https://world.openfoodfacts.org/product/8586000515659;0
+A1;mléčná čokoláda bez mléka;8594010191664;Hrníčkový dortík čokoládový;;https://world.openfoodfacts.org/product/8594010191664;0
+A1;mléčná čokoláda bez mléka;8595229923626;Super Kaše Bez Přidaného Cukru 2 Druhy Čokolády;Emco;https://world.openfoodfacts.org/product/8595229923626;0
+A1;mléčná čokoláda bez mléka;90426230;Milka Choco Snack;Milka;https://world.openfoodfacts.org/product/90426230;1
+A2;müsli bez ořechů;4056489063759;Zapékané müsli s datlemi, jádry pekanových ořechů a skořicí;Crownfield,Lidl;https://world.openfoodfacts.org/product/4056489063759;1
+A2;müsli bez ořechů;4066447422825;Müsli Crunchy, Hafer Beeren, glutenfrei;dmBio;https://world.openfoodfacts.org/product/4066447422825;1
+A2;müsli bez ořechů;4337185395987;Musli cu fructe fara gluten;K-Free, Kaufland;https://world.openfoodfacts.org/product/4337185395987;1
+A2;müsli bez ořechů;8590421070413;Křupavé müsli s ořechy;Emma Grown for good;https://world.openfoodfacts.org/product/8590421070413;1
+A2;müsli bez ořechů;8594001561384;Zapékané Musli s medem a ořechy;bonavita;https://world.openfoodfacts.org/product/8594001561384;1
+A2;müsli bez ořechů;8594019380601;Müsli srdička křupavá s lískovými oříšky;Semix;https://world.openfoodfacts.org/product/8594019380601;1
+A2;müsli bez ořechů;8595564513650;Müsli lískové a pekanové ořechy;Crip crop;https://world.openfoodfacts.org/product/8595564513650;1
+A2;müsli bez ořechů;8595685212494;Müsli se sušeným ovocem a ořechy;Mixit;https://world.openfoodfacts.org/product/8595685212494;1
+A3;sušenky bez lepku;4840266000514;Sušenky;Ziko's;https://world.openfoodfacts.org/product/4840266000514;1
+A3;sušenky bez lepku;8585002505347;Smetana ke šlehání Lactose free;Meggle;https://world.openfoodfacts.org/product/8585002505347;0
+A3;sušenky bez lepku;8586018181174;Sušené švestky;Naturalia;https://world.openfoodfacts.org/product/8586018181174;0
+A3;sušenky bez lepku;8594009165188;Perník bez lepku;Labeta;https://world.openfoodfacts.org/product/8594009165188;1
+A3;sušenky bez lepku;8594040457310;Sušenky;Perník s.r.o,Free Village;https://world.openfoodfacts.org/product/8594040457310;1
+A3;sušenky bez lepku;8594040457365;Piškoty;Free village, Perník s.r.o;https://world.openfoodfacts.org/product/8594040457365;1
+A3;sušenky bez lepku;8594071650896;Medové kuličky bezlepkové;Marlenka;https://world.openfoodfacts.org/product/8594071650896;0
+A3;sušenky bez lepku;8595229922254;Ovesné sušenky bez cukru;Emco;https://world.openfoodfacts.org/product/8595229922254;1
+A3;sušenky bez lepku;8595229922261;Sušenky bez cukru jablko;Emco;https://world.openfoodfacts.org/product/8595229922261;1
+T1;hořká čokoláda bez mléka, ani stopy;4021496222796;Hořká čokoláda 99 % kakaa bio;Liebharts Gesundkost GmbH & Co.KG;https://world.openfoodfacts.org/product/4021496222796;1
+T1;hořká čokoláda bez mléka, ani stopy;4056489156192;Hořká čokoláda s pekanovými ořechy a kokosem;Fin Carré, Lidl, Way to Go;https://world.openfoodfacts.org/product/4056489156192;1
+T1;hořká čokoláda bez mléka, ani stopy;4067796061239;Hořká čokoláda a mandle;dmBio;https://world.openfoodfacts.org/product/4067796061239;1
+T1;hořká čokoláda bez mléka, ani stopy;4337185868306;Hořká čokoláda s pomerančem a mandlemi;Kaufland;https://world.openfoodfacts.org/product/4337185868306;1
+T1;hořká čokoláda bez mléka, ani stopy;4770179120552;Hořká čokoláda pergale unique ecuador 74%;Pergalé;https://world.openfoodfacts.org/product/4770179120552;1
+T1;hořká čokoláda bez mléka, ani stopy;5412860120029;Hořká čokoláda se sladidly;Belgian, Earth balance;https://world.openfoodfacts.org/product/5412860120029;1
+T1;hořká čokoláda bez mléka, ani stopy;7610400090940;Hořká čokoláda s pomerančem;Lindt;https://world.openfoodfacts.org/product/7610400090940;1
+T1;hořká čokoláda bez mléka, ani stopy;8593893755345;Hořká čokoláda 68%;Orion,Nestlé;https://world.openfoodfacts.org/product/8593893755345;1
+T1;hořká čokoláda bez mléka, ani stopy;8594010191664;Hrníčkový dortík čokoládový;;https://world.openfoodfacts.org/product/8594010191664;0
+T1;hořká čokoláda bez mléka, ani stopy;8594052880212;Hořká čokoláda pecičky;Bio nebio;https://world.openfoodfacts.org/product/8594052880212;1
+T2;müsli bez arašídů a bez stop arašídů;4066447422825;Müsli Crunchy, Hafer Beeren, glutenfrei;dmBio;https://world.openfoodfacts.org/product/4066447422825;1
+T2;müsli bez arašídů a bez stop arašídů;4066447524772;früchte müsli;DmBio;https://world.openfoodfacts.org/product/4066447524772;1
+T2;müsli bez arašídů a bez stop arašídů;4066447607574;Bircher Müsli nach Schweizer Art ohne Zuckerzusatz;dmBio;https://world.openfoodfacts.org/product/4066447607574;1
+T2;müsli bez arašídů a bez stop arašídů;4337185395987;Musli cu fructe fara gluten;K-Free, Kaufland;https://world.openfoodfacts.org/product/4337185395987;1
+T2;müsli bez arašídů a bez stop arašídů;8594060006826;Müsli mango;Fit-Master's,Amix Production;https://world.openfoodfacts.org/product/8594060006826;1
+T2;müsli bez arašídů a bez stop arašídů;8595685212494;Müsli se sušeným ovocem a ořechy;Mixit;https://world.openfoodfacts.org/product/8595685212494;1
+T3;sušenky bez mléka i bez stop mléka;01450702;Sušenky krumiri;KK & H;https://world.openfoodfacts.org/product/01450702;1
+T3;sušenky bez mléka i bez stop mléka;4056489169833;Veganský mražený dezert;Gelatelli;https://world.openfoodfacts.org/product/4056489169833;0
+T3;sušenky bez mléka i bez stop mléka;4335619082960;Plněné sušenky;Sondey;https://world.openfoodfacts.org/product/4335619082960;1
+T3;sušenky bez mléka i bez stop mléka;4840266000514;Sušenky;Ziko's;https://world.openfoodfacts.org/product/4840266000514;1
+T3;sušenky bez mléka i bez stop mléka;8594040457310;Sušenky;Perník s.r.o,Free Village;https://world.openfoodfacts.org/product/8594040457310;1
+T3;sušenky bez mléka i bez stop mléka;8594071213138;Lollipopz kakaové bio sušenky;Bio Zemanka;https://world.openfoodfacts.org/product/8594071213138;1
+T3;sušenky bez mléka i bez stop mléka;8594071214814;Sušenková pomazánka;Bio pekárna Zemanka, Zemanka;https://world.openfoodfacts.org/product/8594071214814;0
+T3;sušenky bez mléka i bez stop mléka;8594071650896;Medové kuličky bezlepkové;Marlenka;https://world.openfoodfacts.org/product/8594071650896;0
+T3;sušenky bez mléka i bez stop mléka;8595229922254;Ovesné sušenky bez cukru;Emco;https://world.openfoodfacts.org/product/8595229922254;1
+T3;sušenky bez mléka i bez stop mléka;8595229922261;Sušenky bez cukru jablko;Emco;https://world.openfoodfacts.org/product/8595229922261;1
+M1;bramborové chipsy bez mléka;3800233091205;Rice chips;b.yond;https://world.openfoodfacts.org/product/3800233091205;0
+M1;bramborové chipsy bez mléka;5051007151009;Meat free chicken style strips;Tesco,Plant chef;https://world.openfoodfacts.org/product/5051007151009;0
+M1;bramborové chipsy bez mléka;5903111645038;Vegan white block;Vega nations;https://world.openfoodfacts.org/product/5903111645038;0
+M1;bramborové chipsy bez mléka;8588007731865;Zeleninové chipsy;Vede;https://world.openfoodfacts.org/product/8588007731865;0
+M1;bramborové chipsy bez mléka;8594197510043;Smažené bramborové lupínky s červenou řepou a mátou;Enjoy chips;https://world.openfoodfacts.org/product/8594197510043;1
+M1;bramborové chipsy bez mléka;8595606205642;Z PECE BRAMBOROVÉ KREKRY S PŘÍCHUTÍ SMETANY A PAPRIKY;Bohemia chips;https://world.openfoodfacts.org/product/8595606205642;0
+M1;bramborové chipsy bez mléka;8595606207042;Brambůrky slanina;Bohemia,Bohemia Chips;https://world.openfoodfacts.org/product/8595606207042;1
+M1;bramborové chipsy bez mléka;8595606209572;Z pece bramborové tyčinky;Bohemia Chips;https://world.openfoodfacts.org/product/8595606209572;1
+M2;kakaový nápoj v prášku bez sóji;08392473;Holandské Kakao;;https://world.openfoodfacts.org/product/08392473;1
+M2;kakaový nápoj v prášku bez sóji;20381158;chocolatto;Lidl,Bellarom;https://world.openfoodfacts.org/product/20381158;1
+M2;kakaový nápoj v prášku bez sóji;4047196050484;Ovesný nápoj s kakaem;Rossmann, enerBio;https://world.openfoodfacts.org/product/4047196050484;0
+M2;kakaový nápoj v prášku bez sóji;4056489007975;Čokoládový nápoj v prášku;LIDL;https://world.openfoodfacts.org/product/4056489007975;1
+M2;kakaový nápoj v prášku bez sóji;4262351411935;Kakaová zmrzlina;Nomoo;https://world.openfoodfacts.org/product/4262351411935;0
+M2;kakaový nápoj v prášku bez sóji;4337185832918;Bio sójový nápoj neslazený;K-take it veggie, Kaufland;https://world.openfoodfacts.org/product/4337185832918;0
+M2;kakaový nápoj v prášku bez sóji;5051007107082;Kakaový prášek;Tesco;https://world.openfoodfacts.org/product/5051007107082;1
+M2;kakaový nápoj v prášku bez sóji;9000331606200;Kakaový nápoj v prášku;Manner;https://world.openfoodfacts.org/product/9000331606200;1
+M2;kakaový nápoj v prášku bez sóji;9003740069642;Kakaový nápoj v prášku;clever;https://world.openfoodfacts.org/product/9003740069642;1
+M2;kakaový nápoj v prášku bez sóji;9020200016589;Sojový nápoj s čokoládovou příchutí;Joya;https://world.openfoodfacts.org/product/9020200016589;0
+M3;celozrnný chléb s hodně vlákninou;20082185;Celozrnný toastový chléb;Tastino, Lidl;https://world.openfoodfacts.org/product/20082185;1
+M3;celozrnný chléb s hodně vlákninou;4104420224728;Celozrnný žitný chléb;Alnatura;https://world.openfoodfacts.org/product/4104420224728;1
+M3;celozrnný chléb s hodně vlákninou;4337185477294;celozrnný žitný chléb;k-classic;https://world.openfoodfacts.org/product/4337185477294;1
+M3;celozrnný chléb s hodně vlákninou;5051007094122;Celozrnný chléb;Tesco;https://world.openfoodfacts.org/product/5051007094122;1
+M3;celozrnný chléb s hodně vlákninou;5906827018929;Veganský crispbread;Melvit;https://world.openfoodfacts.org/product/5906827018929;0
+M3;celozrnný chléb s hodně vlákninou;8590077921541;Fit Chléb žitný celozrnný;Penam;https://world.openfoodfacts.org/product/8590077921541;1
+M3;celozrnný chléb s hodně vlákninou;9005300011559;Vícezrnný toastový chléb;Ölz;https://world.openfoodfacts.org/product/9005300011559;0
+N1;jogurt s nízkým obsahem cukru;4014500521275;Kokosový jogurt;Pure joy;https://world.openfoodfacts.org/product/4014500521275;1
+N1;jogurt s nízkým obsahem cukru;4014500521282;Kokosový jogurt s višňovou příchutí;Pure joy;https://world.openfoodfacts.org/product/4014500521282;1
+N1;jogurt s nízkým obsahem cukru;5411188126454;Sójový jogurt;alpro;https://world.openfoodfacts.org/product/5411188126454;1
+N1;jogurt s nízkým obsahem cukru;8586000515659;Smetanový jogurt bezlaktózový čokoláda-višeň;Boni;https://world.openfoodfacts.org/product/8586000515659;1
+N1;jogurt s nízkým obsahem cukru;8590421625972;Nizkotucny jogurt;Albert Heijn;https://world.openfoodfacts.org/product/8590421625972;1
+N1;jogurt s nízkým obsahem cukru;8594001177448;BEZ Laktózy Jogurt bílý;Hollandia;https://world.openfoodfacts.org/product/8594001177448;1
+N1;jogurt s nízkým obsahem cukru;8594003968839;Řecký jogurt čokoláda;Milko;https://world.openfoodfacts.org/product/8594003968839;1
+N1;jogurt s nízkým obsahem cukru;85955790;Řecký jogurt bílý 0%;Milko;https://world.openfoodfacts.org/product/85955790;1
+N1;jogurt s nízkým obsahem cukru;85955820;Řecký jogurt - čokoláda;Milko;https://world.openfoodfacts.org/product/85955820;1
+N2;chipsy s nízkým obsahem soli;4056489452379;tortilla chips salted;Snack Day;https://world.openfoodfacts.org/product/4056489452379;1
+N2;chipsy s nízkým obsahem soli;4056489530091;Zeleninové chipsy;Deluxe;https://world.openfoodfacts.org/product/4056489530091;1
+N2;chipsy s nízkým obsahem soli;5035139217505;Banánové chipsy;Grace;https://world.openfoodfacts.org/product/5035139217505;1
+N2;chipsy s nízkým obsahem soli;5057373749130;Chipsy s mořskou solí;Tesco Finest;https://world.openfoodfacts.org/product/5057373749130;1
+N2;chipsy s nízkým obsahem soli;8588007731865;Zeleninové chipsy;Vede;https://world.openfoodfacts.org/product/8588007731865;1
+N2;chipsy s nízkým obsahem soli;8590421062586;Nachos;Nature's Promise;https://world.openfoodfacts.org/product/8590421062586;1
+N2;chipsy s nízkým obsahem soli;8594197510081;Chipsy se špenátem a česnekem;Enjoy Chips;https://world.openfoodfacts.org/product/8594197510081;1
+N2;chipsy s nízkým obsahem soli;8595606210028;Chips solené;Bohemia;https://world.openfoodfacts.org/product/8595606210028;1
+N2;chipsy s nízkým obsahem soli;8595657101061;Řepové chipsy;Lifefood;https://world.openfoodfacts.org/product/8595657101061;1
+N2;chipsy s nízkým obsahem soli;8718976009751;Kukuřičné chipsy;Amaizin;https://world.openfoodfacts.org/product/8718976009751;1
+N3;proteinová tyčinka;20720261;Tvarohová tyčinka s vanilkovou příchutí;Pilos;https://world.openfoodfacts.org/product/20720261;0
+N3;proteinová tyčinka;4013320098486;Čokoládová tyčinka s cookies;GEPA;https://world.openfoodfacts.org/product/4013320098486;0
+N3;proteinová tyčinka;4056489196419;Protein bread;Tastino;https://world.openfoodfacts.org/product/4056489196419;0
+N3;proteinová tyčinka;4056489725794;Protein Bar Vanilla Flavor;Lidl;https://world.openfoodfacts.org/product/4056489725794;1
+N3;proteinová tyčinka;7622210416407;Tyčinka čokoládová;3Bit;https://world.openfoodfacts.org/product/7622210416407;0
+N3;proteinová tyčinka;8594000324133;Ovesná tyčinka s arašídy a kakaem;FIT STAR;https://world.openfoodfacts.org/product/8594000324133;0
+N3;proteinová tyčinka;8594003966019;Sýrové tyčinky;Karlova Koruna;https://world.openfoodfacts.org/product/8594003966019;0
+N3;proteinová tyčinka;8594014868272;Protein breakfast;Nutrend;https://world.openfoodfacts.org/product/8594014868272;0
+N3;proteinová tyčinka;8595098010045;Low carb protein mash - Chocolate and coconut;Prom-In;https://world.openfoodfacts.org/product/8595098010045;0
+N3;proteinová tyčinka;8595564514664;ta pRAWá;Bona Vita;https://world.openfoodfacts.org/product/8595564514664;0
+S1;Kolik cukru obsahuje Granko od Orion?;7613035093331;Granko;Orion,Nestlé;https://world.openfoodfacts.org/product/7613035093331;1
+S1;Kolik cukru obsahuje Granko od Orion?;8445290140036;Granko;Orion;https://world.openfoodfacts.org/product/8445290140036;1
+S1;Kolik cukru obsahuje Granko od Orion?;8445290140265;Granko Original Maxi;Nestlé;https://world.openfoodfacts.org/product/8445290140265;1
+S1;Kolik cukru obsahuje Granko od Orion?;85933330;DELI oříšková;Orion;https://world.openfoodfacts.org/product/85933330;0
+S1;Kolik cukru obsahuje Granko od Orion?;8593893788381;Margot;Orion;https://world.openfoodfacts.org/product/8593893788381;0
+S2;Jaké alergeny uvádí Ovesný nápoj od EnerBio?;4047196042861;Ovesny nápoj;EnerBio;https://world.openfoodfacts.org/product/4047196042861;1
+S2;Jaké alergeny uvádí Ovesný nápoj od EnerBio?;4047196050484;Ovesný nápoj s kakaem;Rossmann, enerBio;https://world.openfoodfacts.org/product/4047196050484;0
+S2;Jaké alergeny uvádí Ovesný nápoj od EnerBio?;4250950118799;Ovesné mléko;Andros;https://world.openfoodfacts.org/product/4250950118799;0
+S2;Jaké alergeny uvádí Ovesný nápoj od EnerBio?;5060120285065;Bio ovesný nápoj;Rude Health;https://world.openfoodfacts.org/product/5060120285065;0
+S2;Jaké alergeny uvádí Ovesný nápoj od EnerBio?;5400115399276;BIO ovesný nápoj;Delhaize;https://world.openfoodfacts.org/product/5400115399276;0
+S3;Obsahuje mléčná čokoláda Manner mléko?;4025500135614;Mullermilch s bananovou prichuti;Muller;https://world.openfoodfacts.org/product/4025500135614;0
+S3;Obsahuje mléčná čokoláda Manner mléko?;4025500262211;Muller Băutură lactată cu gust de ciocolată;Muller;https://world.openfoodfacts.org/product/4025500262211;0
+S3;Obsahuje mléčná čokoláda Manner mléko?;9000331606101;Musli;Manner;https://world.openfoodfacts.org/product/9000331606101;0
+S3;Obsahuje mléčná čokoláda Manner mléko?;9000331606200;Kakaový nápoj v prášku;Manner;https://world.openfoodfacts.org/product/9000331606200;0
+S3;Obsahuje mléčná čokoláda Manner mléko?;9000331612485;Mléčná čokoláda;Manner;https://world.openfoodfacts.org/product/9000331612485;1
