@@ -37,7 +37,8 @@ The first build downloads the Maven dependencies and takes a few minutes. Then c
 
 If `products` is 0 or the request fails with an error about the table `products`, load the data first (next section).
 
-Ask a question (PowerShell):
+Open the demo page in a browser: http://localhost:8081/ (question, allergens, nutrition limits, answer with
+its sources). The same can be done directly through the API. Ask a question (PowerShell):
 
     $body = '{"question": "Které ovesné nápoje mají nejvýše 3 g cukru na 100 g?", "maxPer100g": {"sugars": 3}}'
     Invoke-RestMethod -Method Post -Uri http://localhost:8081/api/ask -ContentType "application/json" -Body ([System.Text.Encoding]::UTF8.GetBytes($body))

@@ -35,6 +35,9 @@ search returned 47 products that break the limits, hybrid search none.
 | `POST /api/search` | The products closest to the question, in `VECTOR` or `HYBRID` mode, with allergen statuses and nutrition values |
 | `POST /api/ask` | An answer from the language model that cites the products by EAN, or a refusal with its reason; every answer is logged |
 
+A simple demo page for trying the system in a browser runs at `http://localhost:8081/`
+(`backend/src/main/resources/static/index.html`). It calls the same endpoints.
+
 Both POST endpoints take the same body, for example
 `{"question": "hořká čokoláda", "excludeAllergens": ["milk"], "tracesPolicy": "EXCLUDE", "maxPer100g": {"sugars": 30}}`.
 

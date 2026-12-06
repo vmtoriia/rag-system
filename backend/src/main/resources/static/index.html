@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food RAG demo</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --panel: #ffffff; --text: #1f1f1c; --muted: #6b6b66; --line: #dddcd6;
+    --accent: #2f6b5a; --accent-text: #ffffff; --warn-bg: #fbeee0; --warn: #a3440f;
+    --ok: #2f6b5a; --bad: #a32929; --trace: #a3440f; --unknown: #6b6b66;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1b19; --panel: #252522; --text: #ecebe6; --muted: #a3a29b; --line: #3a3a36;
+      --accent: #5fae95; --accent-text: #10100f; --warn-bg: #3a2a1c; --warn: #f0a46b;
+      --ok: #5fae95; --bad: #f07b7b; --trace: #f0a46b; --unknown: #a3a29b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea, input[type=number], select {
+    width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  textarea { min-height: 64px; resize: vertical; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .examples button { font: inherit; font-size: 13px; background: transparent; color: var(--accent);
+                     border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; }
+  .grid label { font-weight: 400; margin: 0; display: flex; gap: 6px; align-items: center; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details[open] summary { margin-bottom: 10px; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+  .actions button { font: inherit; font-weight: 600; border: 0; border-radius: 6px; padding: 9px 18px;
+                    background: var(--accent); color: var(--accent-text); cursor: pointer; }
+  .actions button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .actions button:disabled { opacity: .5; cursor: default; }
+  #status { color: var(--muted); }
+  .answer { font-size: 17px; }
+  .answer a, td a { color: var(--accent); }
+  .refusal { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 12px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; border-top: 0; }
+  tr.cited td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .badge { display: inline-block; font-size: 12px; border-radius: 4px; padding: 1px 6px; margin: 1px 2px 1px 0;
+           border: 1px solid currentColor; white-space: nowrap; }
+  .DECLARED { color: var(--bad); } .TRACES { color: var(--trace); }
+  .NOT_DECLARED { color: var(--ok); } .UNKNOWN { color: var(--unknown); }
+  .bad { color: var(--bad); font-weight: 600; }
+  .ean { color: var(--muted); font-size: 12px; }
+  .hidden { display: none; }
+  .table-wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Food RAG demo</h1>
+  <p class="sub">Questions about 5,888 food products sold in Czechia (Open Food Facts). Allergen and nutrition limits are
+    checked by the database; the language model only writes the answer from the products it is given.</p>
+
+  <form id="form" class="panel">
+    <label for="question">Question</label>
+    <textarea id="question" required>Které ovesné nápoje mají nejvýše 3 g cukru na 100 g?</textarea>
+    <div class="examples" id="examples"></div>
+
+    <details style="margin-top:14px" open>
+      <summary>Allergens to avoid</summary>
+      <div class="grid" id="allergens"></div>
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label for="traces">Possible traces ("may contain")</label>
+          <select id="traces">
+            <option value="EXCLUDE">Exclude products with traces</option>
+            <option value="ALLOW">Allow products with traces</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <details style="margin-top:14px">
+      <summary>Nutrition limits per 100 g</summary>
+      <div class="row" id="limits"></div>
+    </details>
+
+    <details style="margin-top:14px">
+      <summary>Search settings</summary>
+      <div class="row">
+        <div>
+          <label for="mode">Search mode</label>
+          <select id="mode">
+            <option value="HYBRID">Hybrid: limits checked by the database</option>
+            <option value="VECTOR">Vector only: limits ignored (for comparison)</option>
+          </select>
+        </div>
+        <div>
+          <label for="k">Number of products</label>
+          <input id="k" type="number" min="1" max="50" value="5">
+        </div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button type="submit" id="ask">Ask</button>
+      <button type="button" class="secondary" id="search">Search only</button>
+      <span id="status"></span>
+    </div>
+  </form>
+
+  <section id="result" class="panel hidden">
+    <div id="answer"></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section id="sources" class="panel hidden">
+    <label id="sources-title">Products the answer is based on</label>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Similarity</th><th>Allergens</th><th>Nutrition / 100 g</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="meta">Allergen status: <span class="badge DECLARED">DECLARED</span> contains,
+      <span class="badge TRACES">TRACES</span> may contain traces,
+      <span class="badge NOT_DECLARED">NOT_DECLARED</span> not listed on the label (not a guarantee),
+      <span class="badge UNKNOWN">UNKNOWN</span> no allergen information.
+      Values in red break the limits.</p>
+  </section>
+</main>
+
+<script>
+const ALLERGENS = [
+  ["milk", "milk (mléko)"], ["gluten", "gluten (lepek)"], ["eggs", "eggs (vejce)"], ["nuts", "nuts (ořechy)"],
+  ["peanuts", "peanuts (arašídy)"], ["soybeans", "soy (sója)"], ["fish", "fish (ryby)"],
+  ["crustaceans", "crustaceans (korýši)"], ["molluscs", "molluscs (měkkýši)"], ["celery", "celery (celer)"],
+  ["mustard", "mustard (hořčice)"], ["sesame-seeds", "sesame (sezam)"], ["lupin", "lupin (vlčí bob)"],
+  ["sulphur-dioxide-and-sulphites", "sulphites (siřičitany)"]
+];
+const LIMITS = [
+  ["max", "sugars", "Sugars at most (g)"], ["max", "salt", "Salt at most (g)"], ["max", "fat", "Fat at most (g)"],
+  ["max", "saturated_fat", "Saturated fat at most (g)"], ["max", "energy_kcal", "Energy at most (kcal)"],
+  ["min", "proteins", "Protein at least (g)"], ["min", "fiber", "Fibre at least (g)"]
+];
+const EXAMPLES = [
+  { text: "Které ovesné nápoje mají nejvýše 3 g cukru na 100 g?", limits: { "max.sugars": 3 } },
+  { text: "Doporuč mi hořkou čokoládu bez mléka.", allergens: ["milk"] },
+  { text: "sušenky bez lepku", allergens: ["gluten"] },
+  { text: "vegan protein bar", limits: { "min.proteins": 20 } },
+  { text: "Kolik cukru obsahuje Granko od Orion?" },
+  { text: "Kdo vyhrál mistrovství světa ve fotbale 2018?" }
+];
+const REASONS = {
+  NO_MATCHING_PRODUCTS: "No product meets all the limits.",
+  LOW_SIMILARITY: "The question is not about any product in the database (the language model was not called).",
+  MODEL_NO_ANSWER: "The language model found no answer in the products.",
+  NO_VALID_CITATION: "The answer did not cite any of the found products, so it is not shown."
+};
+
+const $ = id => document.getElementById(id);
+
+$("allergens").innerHTML = ALLERGENS.map(([value, name]) =>
+  `<label><input type="checkbox" value="${value}"> ${name}</label>`).join("");
+$("limits").innerHTML = LIMITS.map(([kind, name, text]) =>
+  `<div><label for="${kind}-${name}">${text}</label>
+   <input id="${kind}-${name}" type="number" min="0" step="any" data-kind="${kind}" data-name="${name}"></div>`).join("");
+$("examples").innerHTML = EXAMPLES.map((e, i) => `<button type="button" data-i="${i}">${escapeHtml(e.text)}</button>`).join("");
+
+$("examples").addEventListener("click", event => {
+  const example = EXAMPLES[event.target.dataset.i];
+  if (!example) return;
+  $("question").value = example.text;
+  document.querySelectorAll("#allergens input").forEach(box => box.checked = (example.allergens || []).includes(box.value));
+  document.querySelectorAll("#limits input").forEach(input => {
+    const value = (example.limits || {})[`${input.dataset.kind}.${input.dataset.name}`];
+    input.value = value === undefined ? "" : value;
+  });
+});
+
+function escapeHtml(text) {
+  return String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function requestBody() {
+  const body = {
+    question: $("question").value.trim(),
+    mode: $("mode").value,
+    k: Number($("k").value) || 5,
+    tracesPolicy: $("traces").value,
+    excludeAllergens: [...document.querySelectorAll("#allergens input:checked")].map(box => box.value),
+    maxPer100g: {},
+    minPer100g: {}
+  };
+  document.querySelectorAll("#limits input").forEach(input => {
+    if (input.value !== "") body[input.dataset.kind === "max" ? "maxPer100g" : "minPer100g"][input.dataset.name] = Number(input.value);
+  });
+  return body;
+}
+
+async function send(path) {
+  const body = requestBody();
+  if (!body.question) return;
+  $("ask").disabled = $("search").disabled = true;
+  $("status").textContent = path === "/api/ask" ? "Searching and writing the answer…" : "Searching…";
+  try {
+    const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || data.error || `HTTP ${response.status}`);
+    show(path, body, data);
+    $("status").textContent = "";
+  } catch (error) {
+    $("status").textContent = "Error: " + error.message;
+  } finally {
+    $("ask").disabled = $("search").disabled = false;
+  }
+}
+
+function show(path, body, data) {
+  const products = path === "/api/ask" ? data.sources : data.products;
+  const cited = new Set(data.citedEans || []);
+  $("result").classList.remove("hidden");
+  if (path === "/api/ask") {
+    if (data.refused) {
+      $("answer").innerHTML = `<div class="refusal"><strong>No answer.</strong> ${escapeHtml(REASONS[data.refusalReason] || data.answer)}</div>`;
+    } else {
+      const known = new Set(products.map(p => p.ean));
+      $("answer").innerHTML = `<div class="answer">${escapeHtml(data.answer).replace(/\[([^\]]*)\]/g, (match, inside) =>
+        inside.replace(/\d{8,14}/g, ean => known.has(ean) ? `<a href="#p-${ean}">${ean}</a>` : ean)
+          .replace(/^/, "[") + "]")}</div>`;
+    }
+    $("meta").textContent = `Model ${data.model} · search ${data.retrievalMs} ms · answer ${data.generationMs} ms · log entry #${data.logId ?? "–"}`;
+  } else {
+    $("answer").innerHTML = `<div>${products.length} products found (${escapeHtml(data.mode)} search, no answer generated).</div>`;
+    $("meta").textContent = `Search ${data.latencyMs} ms`;
+  }
+  $("sources-title").textContent = path === "/api/search" ? "Products found"
+    : data.refused ? "Closest products found" : "Products the answer is based on";
+  $("sources").classList.toggle("hidden", products.length === 0);
+  $("rows").innerHTML = products.map(p => row(p, body, cited.has(p.ean))).join("");
+}
+
+function row(p, body, isCited) {
+  const allergens = Object.entries(p.allergenStatus || {}).map(([name, status]) => {
+    const breaks = status === "DECLARED" || status === "UNKNOWN" || (status === "TRACES" && body.tracesPolicy === "EXCLUDE");
+    return `<span class="badge ${status}${breaks ? " bad" : ""}">${escapeHtml(name)}: ${status}</span>`;
+  }).join(" ") || "–";
+  const nutrition = Object.entries(p.nutritionPer100g || {}).map(([name, value]) => {
+    const max = body.maxPer100g[name], min = body.minPer100g[name];
+    const breaks = value === null || (max !== undefined && value > max) || (min !== undefined && value < min);
+    return `<span class="${breaks ? "bad" : ""}">${escapeHtml(name)} ${value === null ? "unknown" : value}</span>`;
+  }).join("<br>") || "–";
+  return `<tr id="p-${p.ean}" class="${isCited ? "cited" : ""}">
+    <td><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a><br>
+        <span class="ean">${escapeHtml(p.brands || "")} · EAN ${p.ean}${isCited ? " · cited" : ""}</span></td>
+    <td>${p.similarity.toFixed(2)}</td><td>${allergens}</td><td>${nutrition}</td></tr>`;
+}
+
+$("form").addEventListener("submit", event => { event.preventDefault(); send("/api/ask"); });
+$("search").addEventListener("click", () => send("/api/search"));
+</script>
+</body>
+</html>
