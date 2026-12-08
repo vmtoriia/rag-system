@@ -192,7 +192,7 @@ function requestBody() {
   const body = {
     question: $("question").value.trim(),
     mode: $("mode").value,
-    k: Number($("k").value) || 5,
+    k: $("k").value === "" ? 5 : Number($("k").value),
     tracesPolicy: $("traces").value,
     excludeAllergens: [...document.querySelectorAll("#allergens input:checked")].map(box => box.value),
     maxPer100g: {},
@@ -204,9 +204,28 @@ function requestBody() {
   return body;
 }
 
+// Mistakes the API would reject anyway, explained before anything is sent
+function inputProblem(body) {
+  if (!body.question) return "Write a question first.";
+  if (!Number.isInteger(body.k) || body.k < 1 || body.k > 50) return "Number of products must be a whole number from 1 to 50.";
+  const limits = [...Object.values(body.maxPer100g), ...Object.values(body.minPer100g)];
+  if (limits.some(value => value < 0)) return "Nutrition limits cannot be negative.";
+  return null;
+}
+
+function hideResults() {
+  $("result").classList.add("hidden");
+  $("sources").classList.add("hidden");
+}
+
 async function send(path) {
   const body = requestBody();
-  if (!body.question) return;
+  const problem = inputProblem(body);
+  if (problem) {
+    hideResults();
+    $("status").textContent = problem;
+    return;
+  }
   $("ask").disabled = $("search").disabled = true;
   $("status").textContent = path === "/api/ask" ? "Searching and writing the answer…" : "Searching…";
   try {
@@ -216,6 +235,7 @@ async function send(path) {
     show(path, body, data);
     $("status").textContent = "";
   } catch (error) {
+    hideResults();
     $("status").textContent = "Error: " + error.message;
   } finally {
     $("ask").disabled = $("search").disabled = false;
