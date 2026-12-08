@@ -48,7 +48,7 @@ or with curl (Linux, macOS):
     curl -X POST http://localhost:8081/api/ask -H "Content-Type: application/json" \
          -d '{"question": "oat drink with little sugar", "maxPer100g": {"sugars": 3}}'
 
-The request fields are described in the report (chapter Implementation, REST API) and in `SearchRequest.java`.
+The request fields are described in `backend/src/main/java/cz/cvut/fel/foodrag/api/SearchRequest.java`.
 
 ## Loading the data
 
@@ -98,7 +98,7 @@ Stop the `backend` container first (`docker compose stop backend`), because both
     cd backend
     mvnw test "-Dtest=AllergenStatusTest,NutrientsTest,PromptBuilderTest,CitationCheckerTest,AnswerServiceTest,AskLogRepositoryTest"
 
-30 unit tests; they need neither the database nor the models.
+On Windows use `.\mvnw.cmd` instead of `mvnw`. 30 unit tests; they need neither the database nor the models.
 
 ## Evaluation
 
@@ -115,6 +115,7 @@ added with an empty label and have to be labelled before the metrics are complet
 Every answer of `/api/ask` is stored in the table `ask_log`:
 
     docker exec -it rag-memory-db psql -U rag -d rag
+    \pset pager off
     \x on
     SELECT id, created_at, question, refused, refusal_reason, cited_eans, retrieval_ms, generation_ms FROM ask_log ORDER BY id DESC LIMIT 5;
 

@@ -232,7 +232,7 @@ function matchesLanguage(p) {
   return !state.language || p.lang === state.language;
 }
 
-// The same three rules the profile memory will use later
+// Declared allergens are always removed; traces and products without "en:none" depending on the mode
 function passesAllergyFilter(p) {
   if (state.allergies.size === 0) return true;
   const selected = [...state.allergies];

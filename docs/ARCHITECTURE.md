@@ -47,7 +47,7 @@ flowchart TB
     class off ext
 ```
 
-The user is any client of the REST API (for example a command-line tool or an API testing tool).
+The user is any client of the REST API (the demo page at http://localhost:8081/, a command-line tool or an API testing tool).
 After the one-time download, the system works offline.
 
 ## Level 2: Containers
@@ -108,7 +108,7 @@ flowchart TB
         guard["<b>Grounding guard</b><br/>Refuses when no product<br/>supports an answer"]
         prompt["<b>Prompt builder</b><br/>Question + products<br/>+ answering rules"]
         generator["<b>Answer generator</b><br/><i>chat model via Spring AI</i>"]
-        citations["<b>Citation builder</b><br/>EAN, name, link<br/>for every product used"]
+        citations["<b>Citation check</b><br/>Cited EANs must be<br/>among the found products"]
         log["<b>Provenance logger</b><br/>Query, sources, model,<br/>parameters, time"]
     end
 
@@ -142,7 +142,7 @@ unsupported answers.
 | Grounding guard | Refuses when no product passes the filters or when the best match is below the similarity threshold (0.45); after generation, refuses answers that do not cite any retrieved product |
 | Prompt builder | Gives the model only the retrieved products (with EAN, link and allergen statuses) and the rule to answer from them only |
 | Answer generator | Calls the chat model through Spring AI |
-| Citation builder | Attaches EAN, name and source link of every product used to the response |
+| Citation check | Accepts the answer only if it cites at least one found product; EANs that are not among them are reported. The response lists every source with EAN, name and link |
 | Provenance logger | Stores query, limits, product EANs, model names, parameters (top-k, temperature, search mode) and processing time |
 
 A second endpoint, `POST /api/search`, returns only the retrieved products without generating an answer.
@@ -157,7 +157,7 @@ sequenceDiagram
     participant O as Ollama
     participant D as Database
 
-    U->>B: POST /api/ask {question, excludeAllergens: [milk], maxSugarsPer100g: 5}
+    U->>B: POST /api/ask {question, excludeAllergens: [milk], maxPer100g: {sugars: 5}}
     B->>O: embed the question (bge-m3)
     O-->>B: question vector
     B->>D: SQL: exclude milk statuses, sugars at most 5 g, order by similarity, limit k

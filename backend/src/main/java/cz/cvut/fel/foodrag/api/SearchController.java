@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 /**
  * POST /api/search: returns the products closest in meaning to the question, without generating an answer.
- * The evaluation will use this endpoint to compare VECTOR and HYBRID (precision@k, safety, latency).
+ * The evaluation uses this endpoint to compare VECTOR and HYBRID (precision@k, safety, latency).
  */
 @RestController
 public class SearchController {
